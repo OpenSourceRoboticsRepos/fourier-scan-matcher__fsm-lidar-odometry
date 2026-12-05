@@ -1,0 +1,16 @@
+# Replication demo image for FSM (IROS 2022), layered on the upstream image.
+#
+# Build (from the repository root):
+#   docker build --progress=plain -f docker/Dockerfile -t osrr/fourier-scan-matcher__fsm-lidar-odometry:upstream .
+#   docker build --progress=plain -f docker/Dockerfile.demo -t osrr/fourier-scan-matcher__fsm-lidar-odometry:demo .
+# Run (headless, self-terminating, CPU only, ~1-3 min):
+#   docker run --rm --name osrr_fsm --network none -e ROS_DOMAIN_ID=51 \
+#     osrr/fourier-scan-matcher__fsm-lidar-odometry:demo
+#   (SKIP_TESTS=1 skips the colcon test stage.)
+# --network none keeps DDS traffic on the container's loopback (the upstream
+# launch tests hard-code ROS_DOMAIN_ID 81-83).
+ARG BASE=osrr/fourier-scan-matcher__fsm-lidar-odometry:upstream
+FROM ${BASE}
+COPY docker/demo/ /opt/fsm_demo/
+RUN chmod -R a+rx /opt/fsm_demo
+CMD ["/opt/fsm_demo/run_demo.bash"]
