@@ -66,7 +66,8 @@ Test breakdown: gtests core 7, core_golden 3 (pure rotation, pure translation, r
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/IROS/2022/repos/fourier-scan-matcher__fsm-lidar-odometry
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/fourier-scan-matcher__fsm-lidar-odometry.git
+cd fourier-scan-matcher__fsm-lidar-odometry
 docker build --progress=plain -f docker/Dockerfile -t osrr/fourier-scan-matcher__fsm-lidar-odometry:upstream .
 docker build --progress=plain -f docker/Dockerfile.demo -t osrr/fourier-scan-matcher__fsm-lidar-odometry:demo .
 docker run --rm --name osrr_fsm --network none -e ROS_DOMAIN_ID=51 osrr/fourier-scan-matcher__fsm-lidar-odometry:demo
